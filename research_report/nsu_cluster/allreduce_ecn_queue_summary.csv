@@ -1,0 +1,3 @@
+configuration,monitoring_window_end_ns,samples,mean_queue_bytes,median_bucket,p95_bucket,p99_bucket,max_bucket
+Baseline,2100000000,40000040,502.45617204382796,0-999 B,0-999 B,0-999 B,"7,000-7,999 B"
+Low ECN,2100000000,40000040,502.45617204382796,0-999 B,0-999 B,0-999 B,"7,000-7,999 B"

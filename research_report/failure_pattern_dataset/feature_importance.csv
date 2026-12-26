@@ -1,0 +1,14 @@
+feature,importance
+switch_341_queue_bytes,0.298886684925263
+switch_340_queue_bytes,0.16968912202502162
+switch_320_queue_bytes,0.14349785063275072
+active_ports,0.1395769919254274
+switch_321_queue_bytes,0.08233182385006722
+max_port_queue_bytes,0.06795388054879063
+total_queue_bytes,0.05947613722524528
+switch_347_queue_bytes,0.011710832442757405
+switch_342_queue_bytes,0.010586665412290686
+switch_344_queue_bytes,0.008602608286276158
+switch_346_queue_bytes,0.006198372268549858
+switch_345_queue_bytes,0.0014890304575600284
+switch_343_queue_bytes,0.0

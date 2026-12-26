@@ -1,0 +1,119 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=0.7in]{geometry}
+\usepackage{graphicx,booktabs,amsmath,hyperref,float}
+\title{\textbf{Workload-Aware Benchmarking and Parameter Optimization of Congestion Control Algorithms in Datacenter Networks}}
+\author{Research Project Report}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This study evaluates congestion control behavior in datacenter networks using
+RoCEv2-inspired lossless Ethernet simulation scenarios. DCQCN, HPCC and TIMELY
+are compared under WebSearch, incast and all-reduce workloads. The study also
+examines ECN parameter sensitivity, multi-seed consistency, congestion
+notification behavior and link-failure effects. Results show that algorithm
+performance depends on workload characteristics and that link failures can
+increase flow completion time and redistribute switch queue occupancy.
+\end{abstract}
+
+\section{Introduction}
+Datacenter workloads combine short flows, long transfers and synchronized
+communication patterns. Congestion control must balance flow completion time,
+queue occupancy and lossless Ethernet mechanisms such as Priority Flow Control
+(PFC). This project benchmarks three congestion-control algorithms and
+investigates failure behavior in a simulated RoCEv2-inspired environment.
+The implementation is described as RoCEv2-inspired; standards compliance is
+not claimed.
+
+\section{Simulation Scenarios}
+Two network scales were considered. The NSU cluster topology contains 16 hosts,
+8 switches and 28 links. The larger topology contains 320 hosts and 28 switches,
+with 25\,Gbps host-to-leaf and 100\,Gbps leaf-to-spine links.
+
+Workloads include WebSearch, many-to-one incast and ring all-reduce. The
+congestion-control modes evaluated are DCQCN, HPCC and TIMELY. Experiments
+also vary DCQCN ECN thresholds and examine a link-failure scenario.
+
+\section{Congestion Control Results}
+For the 320-host WebSearch workload, the measured average FCT was 1.157194
+for DCQCN, 1.263507 for HPCC and 1.170388 for TIMELY (simulation time units).
+HPCC achieved the lowest mean queue occupancy (621 bytes), compared with
+3452 bytes for DCQCN and 3510 bytes for TIMELY. PFC was not observed in these
+WebSearch baseline runs.
+
+Under the 320-host incast workload, the average FCT values were 428.869 ms
+for DCQCN, 465.338 ms for HPCC and 437.070 ms for TIMELY. Mean queue
+occupancy differed substantially: 56,719 bytes for DCQCN, 8,411 bytes for
+HPCC and 17,458 bytes for TIMELY. PFC event counts also varied, indicating
+that the algorithm with the lowest FCT did not necessarily minimize queue
+occupancy or PFC activity.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.48\linewidth]{multiplane_320/avg_fct.png}
+\includegraphics[width=0.48\linewidth]{multiplane_320/mean_queue.png}
+\caption{Average FCT and mean queue occupancy in the 320-host multi-plane experiments.}
+\end{figure}
+
+\section{Workload and Seed Sensitivity}
+WebSearch experiments were repeated with seeds 42--44. The aggregate average
+FCT was 1.192864 for DCQCN, 1.304488 for HPCC and 1.207122 for TIMELY.
+Flow counts differed across seeds, so comparisons were made using the
+corresponding per-seed results. These experiments help assess whether the
+observed algorithm differences persist across workload realizations.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.48\linewidth]{multiseed_42_44/flow_size_short_fct.png}
+\includegraphics[width=0.48\linewidth]{multiseed_42_44/flow_size_large_fct.png}
+\caption{Flow-size analysis across WebSearch seeds.}
+\end{figure}
+
+\section{NSU Cluster and ECN Parameter Study}
+The 16-host NSU cluster experiments include background traffic, ring all-reduce
+and incast. In the incast ECN study, the low-threshold DCQCN setting produced
+a mean FCT of 39.853 ms and mean queue occupancy of 3722 bytes. The baseline
+mean queue occupancy was 4774 bytes, while the high-threshold setting produced
+5708 bytes. This demonstrates that ECN parameter choices can materially
+change queue behavior and application completion time.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.48\linewidth]{nsu_cluster/incast_avg_fct.png}
+\includegraphics[width=0.48\linewidth]{nsu_cluster/incast_mean_queue.png}
+\caption{NSU cluster incast results under different configurations.}
+\end{figure}
+
+\section{Link Failure and Queue Redistribution}
+A DCQCN incast experiment was repeated with a link failure between nodes
+320 and 341. Across 2552 matched flows, mean FCT increased from
+428.869 ms to 437.658 ms, a 1.8757\% increase. The failure run also increased
+the P95 FCT from 458.242 ms to 505.220 ms. PFC records increased from
+14,418 to 18,301.
+
+Per-port queue measurements showed that the failure changed queue distribution
+across switches and ports. A queue-feature dataset was also constructed to
+investigate failure-related patterns. These observations suggest that
+failure analysis should consider queue location and port-level behavior,
+rather than only network-wide average queue length.
+
+\section{Congestion Notification Analysis}
+The DCQCN CNP analysis included 2552 flows. Flows with full expected feedback
+had a mean FCT of 427.258 ms, compared with 442.213 ms for partial-feedback
+flows. The Spearman correlation between CNP count and FCT was -0.303.
+This is an association in the observed experiment and should not be
+interpreted as proof that increasing CNP count independently causes lower FCT.
+
+\section{Conclusion}
+The experiments show that congestion-control performance is workload
+dependent. DCQCN achieved lower average FCT in the evaluated incast and
+WebSearch comparisons, while HPCC maintained lower queue occupancy in
+several scenarios. ECN thresholds influenced queue behavior in the NSU
+cluster. Link failure increased mean and tail FCT and changed PFC activity
+and queue distribution. Future work should extend failure scenarios,
+validate protocol-level RoCEv2 behavior and evaluate additional topologies
+and workload seeds.
+
+\end{document}

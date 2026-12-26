@@ -1,0 +1,10 @@
+workload,algorithm,pfc_records
+background,HPCC,0
+background,DCQCN,0
+background,TIMELY,0
+allreduce,HPCC,0
+allreduce,DCQCN,0
+allreduce,TIMELY,0
+incast,HPCC,0
+incast,DCQCN,0
+incast,TIMELY,0

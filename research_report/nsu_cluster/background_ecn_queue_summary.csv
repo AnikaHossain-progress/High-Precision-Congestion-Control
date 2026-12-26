@@ -1,0 +1,3 @@
+configuration,interfaces,samples,mean_queue_bytes,median_bucket_lower,p95_bucket_lower,p99_bucket_lower,max_bucket_lower
+Baseline,40,40000040,1795.1785793214208,0,1000,38000,119000
+Low_ECN,40,40000040,1726.2005232994768,0,1000,38000,99000
